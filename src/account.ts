@@ -20,8 +20,8 @@ import {
   requireOAuth,
   revokeRefreshToken,
   splitScope,
-  tokenRequest,
   type TokenResponse,
+  tokenRequest,
   usesPushedAuthorization,
 } from "./oauth.ts";
 import type { ResourceChoice } from "./resources.ts";

@@ -39,4 +39,4 @@ Keycloak 26.8 supports most of these, with Client ID Metadata Documents behind t
 
 Session JWTs, browser join, conversations and task coverage are Poppy's own, so only a Poppy
 Company can check them. A live test against one should be gated on an environment variable and kept
-out of the default `pnpm test` run, since CI enforces coverage floors.
+out of the default `bun test` run, since CI enforces coverage floors.

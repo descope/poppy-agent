@@ -1,5 +1,5 @@
+import { describe, expect, it } from "bun:test";
 import { jsonSchema, tool } from "ai";
-import { describe, expect, it } from "vitest";
 import {
   type ApprovalAnswer,
   PoppyAgent,

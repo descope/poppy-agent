@@ -4,23 +4,23 @@ Thanks for helping. Bug reports, fixes and spec-conformance improvements are wel
 
 ## Setup
 
-You need Node.js 22.12 or later (for the dev tools) and pnpm (the version is pinned in `package.json`; `corepack enable` picks it up).
+You need Bun (the version is pinned in `package.json`).
 
 ```sh
-pnpm install
-pnpm run test
+bun install
+bun run test
 ```
 
 ## Before you open a pull request
 
 ```sh
-pnpm run format     # oxfmt
-pnpm run lint       # oxlint
-pnpm run typecheck  # tsc
-pnpm run test       # vitest
+bun run format     # biome, with safe lint fixes
+bun run lint       # biome
+bun run typecheck  # tsc
+bun run test       # bun test
 ```
 
-CI runs the same checks on Node.js 22, 24 and 26.
+CI runs the same checks, then loads the build on Node.js 22, 24 and 26.
 
 ## Guidelines
 

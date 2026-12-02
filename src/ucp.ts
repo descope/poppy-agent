@@ -252,7 +252,7 @@ export function intersectCapabilities(
     const chosen = theirs.find((capability) => capability.version === best);
     if (chosen !== undefined) shared[name] = chosen;
   }
-  for (let changed = true; changed;) {
+  for (let changed = true; changed; ) {
     changed = false;
     for (const [name, capability] of Object.entries(shared)) {
       const parents =

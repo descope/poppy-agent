@@ -12,8 +12,8 @@ import { PoppyError } from "./errors.ts";
 import { isObject } from "./http.ts";
 import {
   type Approval,
-  approvalFor,
   type ApprovalChoice,
+  approvalFor,
   type Decline,
   type Operation,
   outcomeFromResponse,

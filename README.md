@@ -1,10 +1,8 @@
 # Personal Agent Protocol TypeScript SDK
 
-<!-- prettier-ignore -->
 > [!IMPORTANT]
 > **This SDK implements [1.0](https://personalagentprotocol.org/docs/1.0/spec), [0.4](https://personalagentprotocol.org/docs/0.4/spec) and [0.3](https://personalagentprotocol.org/docs/0.3/spec) of the Personal Agent Protocol.** All three are published and frozen, and a Company serves one of them while an agent meets many: `discover()` picks the newest version a Company serves that is compatible with one this SDK implements, and everything after that follows it. Before 1.0 that means an exact match, since any two of those versions are incompatible; from 1.0 a newer minor version doesn't break an older agent, so a 1.x document newer than this SDK is used as it stands and `Poppy-Version` names the version reading it.
 
-<!-- prettier-ignore -->
 > [!NOTE]
 > **This is a community SDK, not owned by any vendor.** It works with any Company and any authorization server that follows the spec. For a feature or a larger change, please [open an issue](https://github.com/descope/poppy-agent/issues/new) first; see [CONTRIBUTING.md](CONTRIBUTING.md).
 

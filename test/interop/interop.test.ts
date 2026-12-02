@@ -1,10 +1,10 @@
+import { describe, expect, it } from "bun:test";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
 import {
-  clientMetadata,
   type Company,
+  clientMetadata,
   jwks,
   PoppyAgent,
   PoppyError,
@@ -13,7 +13,7 @@ import {
   runTool,
   type Signer,
 } from "../../src/index.ts";
-import { fakeCompany, type Flaws } from "./kit/test/fake-company.ts";
+import { type Flaws, fakeCompany } from "./kit/test/fake-company.ts";
 
 /**
  * Runs the SDK against the spec repository's conformance fake, an in-memory Company that verifies
@@ -341,9 +341,9 @@ describe("task coverage against the conformance fake", () => {
       description: "The checkout has no gift card field.",
     };
     expect(await (await shop()).session.sendFeedback(report)).toBeUndefined();
-    const alternative = await (
-      await shop({ feedbackAlternative: "listed" })
-    ).session.sendFeedback(report);
+    const alternative = await (await shop({ feedbackAlternative: "listed" })).session.sendFeedback(
+      report,
+    );
     expect(alternative?.references[0]).toMatchObject({
       type: "openapi",
       operationId: "listOrders",
