@@ -37,3 +37,14 @@ jobs:
       - run: bun run build
       # Tests run on Bun; check the published build still loads on each supported Node.
       - run: node --input-type=module -e "await import('./dist/index.js')"
+
+  # Audits the workflows themselves for injection, credential and pinning issues.
+  zizmor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          advanced-security: false
