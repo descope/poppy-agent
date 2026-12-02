@@ -117,9 +117,11 @@ try {
   await ucp.completeCheckout(checkout.id, { payment });
 } catch (error) {
   if (error instanceof UcpError && error.scope !== undefined)
-    await user.startDirectSignIn({ scope: error.scope });
+    await user.startDirectSignIn({ scope: error.scope || ucpIdentityScopes(negotiation) });
 }
 ```
+
+`scope` is an empty string when the challenge named no scopes, which is what a bare `401` carrying only `Bearer realm="..."` gives you: the operation needs an account, and the Company hasn't said with which scopes. Asking for none is an error, so fall back to the identity-linking scopes above, as the example does.
 
 Leave `replaceScopes` alone when you do this. By default the SDK asks for the scopes the User has already granted as well as the new ones, which is what you want: `replaceScopes: true` sends exactly the scopes you pass and nothing else, and the new refresh token replaces the old one (spec 4.7), so asking that way for only what the challenge named drops everything granted before it.
 
