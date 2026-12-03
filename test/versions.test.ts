@@ -1,19 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+import { PENDING_PREFIX } from "../src/account.ts";
 import {
   companySupports,
   MemoryStore,
-  parseEvent,
   PoppyAgent,
   PoppyProtocolError,
+  parseEvent,
   SUPPORTED_PROTOCOL_VERSIONS,
   supportedScopes,
 } from "../src/index.ts";
-import { PENDING_PREFIX } from "../src/account.ts";
 import { decodeJwt } from "../src/jose.ts";
-import type { Store } from "../src/store.ts";
-import { UcpClient, type UcpNegotiation } from "../src/ucp.ts";
 import { checkSignInUrl } from "../src/oauth.ts";
 import { extensionsHeader, throwable } from "../src/session.ts";
+import type { Store } from "../src/store.ts";
+import { UcpClient, type UcpNegotiation } from "../src/ucp.ts";
 import {
   API,
   CLIENT_ID,
@@ -326,7 +326,10 @@ describe("conversation state and request IDs (spec 8.3, 8.7)", () => {
         .conversations()
         .start({ id: "req_1", text: "Hello", asOfCursor: "evt_c1" });
       const start = mock.requests.find((r) => r.url === CONVERSATIONS);
-      const body = JSON.parse(start?.body ?? "{}") as Record<string, Record<string, unknown>>;
+      const body = JSON.parse(start?.body ?? "{}") as {
+        id?: unknown;
+        message?: Record<string, unknown>;
+      };
       if (version === "0.3") {
         expect(body["id"]).toBeUndefined();
         expect(body["message"]).toMatchObject({ id: "req_1", text: "Hello" });

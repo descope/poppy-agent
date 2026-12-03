@@ -10,6 +10,6 @@ The fake is an in-memory Company that follows draft 0.3 of the spec and verifies
 must: delegations, Session JWTs, client assertions, conversations, and browser join. The interop tests
 run this SDK against it.
 
-This folder is listed in `.prettierignore`, so the formatter leaves the copies as they are. To
+This folder is excluded in `biome.json`, so the formatter and linter leave the copies as they are. To
 update, copy the two files again from a newer commit, add the `// @ts-nocheck` line, and update the
 commit above.

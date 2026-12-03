@@ -1,13 +1,13 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, spyOn } from "bun:test";
 import {
   agentApproval,
   MemoryStore,
   operationFromResponse,
   outcomeFromResponse,
-  parseOperation,
   PoppyAgent,
   PoppyError,
   PoppyProtocolError,
+  parseOperation,
   renderSummary,
   scopesNeeded,
   userApproval,
@@ -227,9 +227,9 @@ describe("Direct Sign-In", () => {
     await signIn(mock, user, "orders:read");
     const { url } = await user.startDirectSignIn({ scope: "orders:write" });
     expect(new URL(url).searchParams.get("scope")).toBe("orders:read orders:write");
-    const first = [...mock.refreshTokens.keys()][0];
+    const first = [...mock.refreshTokens.keys()].slice(0, 1);
     await user.completeDirectSignIn(await mock.approve(url));
-    expect(mock.revoked).toEqual([first]);
+    expect(mock.revoked).toEqual(first);
     expect(user.scope).toEqual(["orders:read", "orders:write"]);
   });
 });
@@ -742,7 +742,7 @@ describe("review regressions", () => {
     const { state } = await user.startDirectSignIn({ scope: "orders:read" });
     expect(await store.get(`poppy:0.3:direct:${state}`)).toBeDefined();
     const later = Date.now() + 11 * 60_000;
-    const now = vi.spyOn(Date, "now").mockReturnValue(later);
+    const now = spyOn(Date, "now").mockReturnValue(later);
     try {
       await user.startDirectSignIn({ scope: "orders:read" });
     } finally {

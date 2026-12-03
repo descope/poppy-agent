@@ -1,5 +1,5 @@
 import type { Company, OAuthServer } from "./discovery.ts";
-import { DpopKey } from "./dpop.ts";
+import type { DpopKey } from "./dpop.ts";
 import { errorFromResponse, PoppyError, PoppyProtocolError } from "./errors.ts";
 import { type Fetch, isObject, isRedirect, originOf, postForm } from "./http.ts";
 import { nowSeconds, randomId, type Signer, signJwt } from "./jose.ts";

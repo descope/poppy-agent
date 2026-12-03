@@ -867,8 +867,11 @@ export class Conversation {
         const { value, done } = await reader.read();
         if (done) return;
         buffer += value;
-        let newline: RegExpExecArray | null;
-        while ((newline = /\r\n|\r|\n/.exec(buffer)) !== null) {
+        for (
+          let newline = /\r\n|\r|\n/.exec(buffer);
+          newline !== null;
+          newline = /\r\n|\r|\n/.exec(buffer)
+        ) {
           const line = buffer.slice(0, newline.index);
           buffer = buffer.slice(newline.index + newline[0].length);
           if (line === "") {

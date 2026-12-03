@@ -1,12 +1,12 @@
 import {
+  type EcPublicJwk,
   ES256,
   ecPublicJwk,
   es256Signer,
-  type EcPublicJwk,
   nowSeconds,
   randomId,
-  sha256,
   type Signer,
+  sha256,
   signJwt,
   thumbprint,
 } from "./jose.ts";

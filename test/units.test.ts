@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+import { isPrivateHost, withoutTrailingSlashes } from "../src/http.ts";
 import {
   agentApproval,
   approvalField,
@@ -12,6 +13,7 @@ import {
   operationFromToolResult,
   operatorKeyId,
   outcomeFromToolResult,
+  PoppyProtocolError,
   parseChallenges,
   parseDecline,
   parseEvent,
@@ -19,14 +21,12 @@ import {
   parseOperationHeader,
   parseRfc3339,
   plainText,
-  PoppyProtocolError,
   renderSummary,
   userApproval,
 } from "../src/index.ts";
-import { isPrivateHost, withoutTrailingSlashes } from "../src/http.ts";
+import { decodeJwt, signerFromKey, thumbprint } from "../src/jose.ts";
 import { signOperator } from "../src/operator.ts";
 import { DelegatedKeys, MAX_DELEGATION_LIFETIME, signSessionJwt } from "../src/session-jwt.ts";
-import { decodeJwt, signerFromKey, thumbprint } from "../src/jose.ts";
 
 describe("WWW-Authenticate", () => {
   it("parses several challenges and quoted values", () => {
